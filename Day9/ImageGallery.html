@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery</title>
+    <style>
+        body{font-family: Arial, Helvetica, sans-serif; text-align: center;margin: 0;padding: 0px; }
+        .page{display: none;}
+        .active{display: block;}
+
+        .gallery{
+            display: grid;
+            grid-template-columns: repeat(3,200px);
+            justify-content: center;
+            gap: 5px;
+            margin-top: 20px;
+            padding: 10px;
+        }
+        .gallery img{
+            width: 150px;
+            height: 100px;
+            
+            background-color: black;
+            cursor: pointer;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+            transition: transform 0.2s;
+        }
+        .gallery img:hover{
+            transform: scale(1.5);
+        }
+        .big-image img{
+            max-width: 80%;
+            height: auto;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+    </style>
+</head>
+<body>
+    <div id="home" class="page active">
+        <img src="gallery.png" alt="Cover" width="300" style="cursor: pointer;"
+        onclick="goGallery()">
+        <P>Gallery</P>
+    </div>
+
+    <div id="galleryPage" class="page">
+        <h2>Gallery</h2>
+        <div class="gallery">
+        <img src="image1.png" alt="img1" onclick="showBig(this)">
+        <img src="image2.png" alt="img2" onclick="showBig(this)">
+        <img src="image3.png" alt="img3" onclick="showBig(this)">
+        <img src="image4.png" alt="img4" onclick="showBig(this)">
+        <img src="image5.png" alt="img5" onclick="showBig(this)">
+        <img src="image6.png" alt="img6" onclick="showBig(this)">
+    </div>
+    </div>
+
+    <div id="bigView" class="page">
+        <div class="big-image">
+            <img id="bigImg" src="" onclick="backToGallery()">
+        </div>
+        <p>Click image to go back</p>
+    </div>
+
+    <script>
+        const home=document.getElementById("home");
+        const galleryPage=document.getElementById("galleryPage");
+        const bigView=document.getElementById("bigView");
+        const bigImg=document.getElementById("bigImg");
+
+        function goGallery(){
+            home.classList.remove("active");
+            galleryPage.classList.add("active");
+        }
+
+        function showBig(img){
+            galleryPage.classList.remove("active");
+            bigView.classList.add("active");
+            bigImg.src=img.src;
+        }
+
+        function backToGallery(){
+            bigView.classList.remove("active");
+            galleryPage.classList.add("active");
+        }
+
+
+    </script>
+
+
+</body>
+</html>

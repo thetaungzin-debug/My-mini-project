@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tab Switch between Content</title>
+    <style>
+        .tab{ display: none;  }
+        .tab.active {display: block;}
+        .tab-buttons button{margin-right: 10px;} 
+    </style>
+</head>
+<body>
+    <h2>Tabs Example</h2>
+    <div class="tab-buttons">
+        <button onclick="openTab(0)">Home</button>
+        <button onclick="openTab(1)">About</button>
+        <button onclick="openTab(2)">Contact</button>
+    </div>
+
+    <div class="tab active">Welcome to Home</div>
+    <div class="tab">About us content.....</div>
+    <div class="tab">Contact info here.....</div>
+
+    <script>
+        function openTab(n){
+            let tabs=document.querySelectorAll(".tab");
+            tabs.forEach(tab=>tab.classList.remove("active"));
+            tabs[n].classList.add("active");
+        }
+    </script>
+
+</body>
+</html>

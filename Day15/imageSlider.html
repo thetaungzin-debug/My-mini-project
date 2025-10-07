@@ -1,0 +1,31 @@
+<img src="https://picsum.photos/id/1011/300/200" class="active">
+<img src="https://picsum.photos/id/1015/300/200">
+<img src="https://picsum.photos/id/1016/300/200">
+<br>
+<button onclick="prev()">Prev</button>
+<button onclick="next()">Next</button>
+
+<script>
+let index = 0;
+let images = document.querySelectorAll("img");
+
+function showImage(n) {
+  images.forEach(img => img.classList.remove("active"));
+  images[n].classList.add("active");
+}
+
+function next() {
+  index = (index + 1) % images.length;
+  showImage(index);
+}
+
+function prev() {
+  index = (index - 1 + images.length) % images.length;
+  showImage(index);
+}
+</script>
+
+<style>
+img { width: 300px; height: 200px; display: none; }
+img.active { display: block; }
+</style>

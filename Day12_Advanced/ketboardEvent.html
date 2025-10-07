@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keyboard Event</title>
+</head>
+<body>
+    <input type="text" id="myInput" placeholder="Type something...">
+
+    <script>
+        let input=document.getElementById("myInput");
+
+        input.addEventListener("keydown",function(e){
+            console.log("key down:",e.key);
+        });
+
+        input.addEventListener("keyup",function(e){
+            console.log("key up",e.key);
+        });
+    </script>
+</body>
+</html>

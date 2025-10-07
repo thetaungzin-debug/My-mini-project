@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: #f4f4f4;
+  padding: 30px;
+}
+.container {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  width: 320px;
+  margin: auto;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  font-size: 16px;
+}
+button {
+  padding: 10px 20px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+button:hover {
+  background: #0056b3;
+}
+
+.options {
+  text-align: left;
+  margin-bottom: 10px;
+}
+    </style>
+</head>
+<body>
+    <h2>🔐 Password Generator</h2>
+
+    <div class="container">
+        <input type="text" id="password" placeholder="Your  password will appear here" readonly>
+
+        <div class="options">
+            <label><input type="checkbox" id="uppercase" checked>Uppercase(A-Z)</label><br>
+            <label><input type="checkbox" id="lowercase" checked>Lowercase(a-z)</label><br>
+            <label><input type="checkbox" id="numbers" checked>Number(0-9)</label><br>
+            <label><input type="checkbox" id="symbols" checked>Symbols(!@#$%)</label><br>
+        </div>
+        <label>Length:<input type="number" id="length" value="10" min="4" max="30"></label><br>
+        <button onclick="generatePassword()">Generate Password</button>
+    </div>
+
+    <script>
+        function generatePassword() {
+  let upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  let lower = "abcdefghijklmnopqrstuvwxyz";
+  let nums = "0123456789";
+  let syms = "!@#$%^&*()_+{}[]<>?";
+
+  let includeUpper = document.getElementById("uppercase").checked;
+  let includeLower = document.getElementById("lowercase").checked;
+  let includeNums = document.getElementById("numbers").checked;
+  let includeSyms = document.getElementById("symbols").checked;
+  let length = document.getElementById("length").value;
+
+  let allChars = "";
+  if (includeUpper) allChars += upper;
+  if (includeLower) allChars += lower;
+  if (includeNums) allChars += nums;
+  if (includeSyms) allChars += syms;
+
+  if (allChars === "") {
+    alert("Please select at least one option!");
+    return;
+  }
+
+  let password = "";
+  for (let i = 0; i < length; i++) {
+    let randomIndex = Math.floor(Math.random() * allChars.length);
+    password += allChars[randomIndex];
+  }
+
+  document.getElementById("password").value = password;
+}
+
+    </script>
+</body>
+</html>

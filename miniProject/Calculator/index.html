@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .buttons{
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 6px;
+            justify-content: center;
+            margin-top: 50px;
+        }
+        .calculator {
+      width: 270px;           /* calculator တစ်ခုလုံးကို box ထဲမှာထားမယ် */
+      margin: 50px auto;
+      padding: 15px;
+      border: 2px solid #444;
+      border-radius: 10px;
+      background: #f9f9f9;
+    }
+     #display {
+      width: 100%;            /* calculator box အတွင်းမှာ အပြည့် */
+      height: 60px;
+      font-size: 24px;
+      text-align: right;      /* ဂဏန်းကို ညာဘက် align */
+      margin-bottom: 15px;    /* text box နဲ့ buttons ကြားမှာ နေရာ */
+      padding: 5px;
+      box-sizing: border-box; /* padding အတွက် width မကျိုး */
+      border-radius: 8px;
+      border: 1px solid #999;
+    }
+        button{
+            padding: 15px;
+            font-size: 18px;
+
+            width: 60px;
+            height: 60px;
+            border: none;
+            border-radius: 50%;
+            font-weight: bold;
+            background: #f0f0f0;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover{
+            background: #b5badb;
+        }
+        button:active{
+            background: #aaa;
+            color: #fff;
+        }
+        /*formobie responsive*/
+        @media(max-width:480px){
+            .calculator {
+  width: 270px;
+  margin: 20px auto;
+  padding: 15px;
+  border: 2px solid #444;
+  border-radius: 10px;
+  background: #f9f9f9;
+  max-width: 100%;      /* ✅ screen width ထက် မကျော်စေ */
+  max-height: 100vh;    /* ✅ viewport height ထက် မကျော်စေ */
+  box-sizing: border-box;
+}
+            #display{
+                height: 50px;
+                font-size: 20px;
+            }
+            .buttons{
+                grid-template-columns: repeat(4,1fr);
+                gap: 8px;
+            }
+            button{
+                width: 100%;
+                height: 55px;
+                font-size: 20px;
+            }
+        }
+
+
+    </style>
+</head>
+<body>
+    
+    <div class="calculator">
+        <h2>Calculator</h2>
+    <input type="text" id="display" disabled>
+
+    <div class="buttons">
+    <button onclick="allClear()">AC</button>
+    <button onclick="appendValue('%')">%</button>
+    <button onclick="deleteResult('')">Del</button>
+    <button onclick="appendValue('/')">/</button>
+
+    <button onclick="appendValue('7')">7</button>
+    <button onclick="appendValue('8')">8</button>
+    <button onclick="appendValue('9')">9</button>
+    <button onclick="appendValue('x')">x</button>
+
+    <button onclick="appendValue('4')">4</button>
+    <button onclick="appendValue('5')">5</button>
+    <button onclick="appendValue('6')">6</button>
+    <button onclick="appendValue('-')">-</button>
+
+    <button onclick="appendValue('1')">1</button>
+    <button onclick="appendValue('2')">2</button>
+    <button onclick="appendValue('3')">3</button>
+    <button onclick="appendValue('+')">+</button>
+
+    <button onclick="square()">x<sup>2</sup></button>
+    <button onclick="appendValue('0')">0</button>
+    <button onclick="squareRoot()">√</button>
+    <button onclick="calculateResult()">=</button>
+    </div>
+    </div>
+
+    <script>
+        let resetNext=false;
+        function appendValue(val){
+            let display=document.getElementById("display");
+
+            if(resetNext){
+                display.value="";
+                resetNext=false;
+            }
+            display.value +=val;
+        }
+        function allClear(){
+            document.getElementById("display").value="";
+        }
+
+        function deleteResult(){
+            let del=document.getElementById("display");
+            del.value=del.value.slice(0,-1);
+        }
+
+        function square(){
+            let disp=document.getElementById("display");
+            if(disp.value !==""){
+                disp.value=Math.pow(disp.value,2);
+                resetNext=true;
+            }
+        }
+
+        function squareRoot(){
+            let disp=document.getElementById("display");
+            if(disp.value!==""){
+                disp.value=Math.sqrt(disp.value);
+                resetNext=true;
+            }   
+        }
+
+           function calculateResult(){
+            let disp=document.getElementById("display");
+            try{
+                disp.value=eval(disp.value.replace(/x/g,"*"));
+                resetNext=true;
+            }catch{
+                disp.value="error";
+                resetNext=true;
+            }
+        }
+    </script>
+</body>
+</html>

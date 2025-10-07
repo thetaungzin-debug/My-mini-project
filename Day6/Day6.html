@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day6</title>
+</head>
+<body>
+    <h2 id="result"></h2>
+    <script>
+        let fruits=["Apple","Banana","Mango"];
+        //add element
+        fruits.push("Orange");//add at end
+        fruits.unshift("Grapes");//add at start
+
+        //remove element
+       // fruits.pop();//reomve end
+        //fruits.shift();//remove start
+
+       document.getElementById("result").innerText=fruits;
+
+       let filtered=fruits.filter(fruit=>fruit.includes("a"));
+       console.log(filtered);
+    </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="alert('Hello')">Click Me</button>
+  
+       <button onclick="alert('Welcome to my page')">Go</button>
+
+       <script>
+        let name="mg mg";
+        let age=20;
+        let isStudent=true;
+
+        console.log(name);
+        console.log(age);
+        console.log(isStudent);
+       </script>
+
+       <script>
+        function greet(){
+            alert('Hello, Welcome!')
+        }
+         </script>
+        <button onclick='greet()'>sy hello</button><br><br>
+
+        <h1 id="title">Old Title</h1>
+        <button onclick="changefunction()">Change title</button>
+        <script>
+            function changefunction(){
+                document.getElementById('title').innerText="New title";
+         }
+        </script>
+        <br><br>
+
+        <input type="text" id="username" placeholder="Enter your name">
+        <button onclick="showname()">Show Name</button>
+        <script>
+            function showname(){
+                let name=document.getElementById("username").value;
+                alert("your name is:" + name);
+            }
+        </script>
+      
+   
+
+</body>
+</html>

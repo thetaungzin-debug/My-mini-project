@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>data exchange format</title>
+</head>
+<body>
+    <script>
+        let student={
+            name:"Mg Mg",age:20,subjects:["math","english","physics"]
+        };
+
+        let jsonStr=JSON.stringify(student);
+        console.log(jsonStr);
+
+        let obj=JSON.parse(jsonStr);
+        console.log(obj.name);
+        alert(obj.name);
+    </script>
+</body>
+</html>

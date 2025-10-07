@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automatic Slide</title>
+    <style>
+        .slide{
+            width: 300px; height: 200px; display: none;transition: 0.5s;
+        }
+        .slide.active{display: block;}
+    </style>
+</head>
+<body>
+    <img src="https://picsum.photos/id/1011/300/200" alt="" class="slide active">
+    <img src="https://picsum.photos/id/1015/300/200 " alt="" class="slide">
+    <img src="https://picsum.photos/id/1016/300/200" alt="" class="slide">
+
+    <script>
+        let slides=document.querySelectorAll(".slide");
+        let current=0;  
+        
+        function showSlide(n){
+            slides.forEach(s=>s.classList.remove("active"));
+            slides[n].classList.add("active");
+
+        }
+
+        setInterval(()=>{
+            current=(current+1)%slides.length;
+            showSlide(current);
+        },2000);
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animation</title>
+    <style>
+        .box{
+            width: 100px;
+            height: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background: orange;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%,-50%);
+            animation: moveBox 3s infinite alternate;
+        }
+        @keyframes moveBox{
+            0%{transform:translate(-50%,-50%) translateY(0px);}
+            50%{transform:translate(-50%,-50%) translateY(100px);}
+            100%{transform:translate(-50%,-50%) translateY(200px);}
+        }
+    </style>
+</head>
+<body>
+    <div class="box"></div>
+</body>
+</html>

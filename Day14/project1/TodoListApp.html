@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List</title>
+</head>
+<body>
+    <input type="text" id="taskInput" placeholder="Enter Task">
+    <button onclick="addTask()">Add</button>
+    <ul id="taskList"></ul>
+
+    <script>
+        function addTask(){
+            let input=document.getElementById("taskInput");
+            taskText=input.value.trim();
+
+            if(taskText==="") return;
+
+            let li=document.createElement("li");
+            li.innerHTML=`${taskText}<button onclick="this.parentElement.remove()">X</button>`;
+            document.getElementById("taskList").appendChild(li);
+
+            input.value="";
+        }
+    </script>
+</body>
+</html>

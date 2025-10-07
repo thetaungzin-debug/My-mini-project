@@ -1,0 +1,23 @@
+<div class="tab-buttons">
+  <button onclick="openTab(0)">Home</button>
+  <button onclick="openTab(1)">About</button>
+  <button onclick="openTab(2)">Contact</button>
+</div>
+
+<div class="tab active">Home Content</div>
+<div class="tab">About Content</div>
+<div class="tab">Contact Content</div>
+
+<script>
+function openTab(n) {
+  let tabs = document.querySelectorAll(".tab");
+  tabs.forEach(tab => tab.classList.remove("active"));
+  tabs[n].classList.add("active");
+}
+</script>
+
+<style>
+.tab { display: none; }
+.tab.active { display: block; }
+.tab-buttons button { margin-right: 10px; }
+</style>

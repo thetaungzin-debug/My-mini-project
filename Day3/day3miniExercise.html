@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation</title>
+</head>
+<body>
+    <input type="text" id="username" placeholder="Enter your name"><br><br>
+    <input type="text" id="email" placeholder="Enter your email"><br><br>
+    <button onclick="validateform()">Submit</button>
+
+    <script>
+        function validateform(){
+            let name=document.getElementById("username").value;
+            let email=document.getElementById("email").value;
+
+            if(name==="" || email===""){
+                alert("All fields are required")
+            }else{
+                alert("form validation successfully")
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Slider</title>
+    <style>
+        img{
+            width: 300px; height: 200px;display: none; }
+        img.active{display: block;}
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            height: 100vh;
+            background: #f4f4f4;    
+        }
+        .slider{
+            position: relative;
+            width: 400px;
+            height: 250px;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Image Slider</h2>
+    <div class="slider">
+    <img src="image1.png" class="active">
+    <img src="image2.png">
+    <img src="image3.png">
+    </div>
+    <br>
+
+    <div class="buttons">
+    <button onclick="prev()">Prev</button>
+    <button onclick="next()">Next</button>
+    </div>
+
+    <script>
+        let index=0;
+        let images=document.querySelectorAll("img");
+
+        function showImage(n){
+            images.forEach(img=>img.classList.remove("active"));
+            images[n].classList.add("active");
+        }
+
+        function next(){
+            index=(index+1)% images.length;
+            showImage(index);
+        }
+        function prev(){
+            index=(index-1 +images.length)% images.length;
+            showImage(index);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mouse Event</title>
+</head>
+<body>
+    
+    <button id="btn">Hover or Click Me</button>
+    <script>
+        //mouse click/hover/leave detect
+        let btn=document.getElementById("btn");
+
+        btn.addEventListener("click",()=>alert("Button clicked!"));
+        btn.addEventListener("mouseover",()=>console.log("Mouse over"));
+        btn.addEventListener("mouseout",()=> console.log("mouse out"));
+    </script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation with Regex</title>
+</head>
+<body>
+     <h2>Register Form</h2>
+    <form onsubmit="return validForm()">
+        Username:<input type="text" id="username"><br><br>
+        Email:<input type="text" id="email"><br><br>
+        Password:<input type="text" id="password"><br><br>
+        <button type="submit">Register</button>
+    </form>
+    <script>
+        function validForm(){
+            let user=document.getElementById("username").value;
+            let email=document.getElementById("email").value;
+            let password=document.getElementById("password").value;
+
+            let emailPattern=/^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+             let passPattern = /^(?=.*[0-9]).{6,}$/;
+
+            if(!email.match(emailPattern)){
+                alert("Invalid email!");
+                return false;
+            }
+            if(!password.match(passPattern)){
+                alert("Invalid password");
+                return false;
+            }
+            alert("Form submit successful");
+            return true;
+
+
+            
+        }
+    </script>
+</body>
+</html>

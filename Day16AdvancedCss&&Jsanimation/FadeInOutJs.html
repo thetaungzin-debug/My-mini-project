@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fade In Fade Out With Js</title>
+</head>
+<body>
+    <div id="fadeBox" style="width: 200px; height: 100px;background: skyblue;text-align: center;line-height: 100px;">Hello</div>
+    <button onclick="fadeOut()">Fade Out</button>
+    <button onclick="fadeIn()">Fade In</button>
+
+    <script>
+        let box=document.getElementById("fadeBox");
+
+        function fadeOut(){
+            box.style.transition="opacity 1s";
+            box.style.opacity=0;
+        }
+        function fadeIn(){
+            box.style.transition="opacity 1s";
+            box.style.opacity=1;
+        }
+    </script>
+</body>
+</html>

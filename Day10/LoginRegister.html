@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register & Login</title>
+  <style>
+    body {font-family: Arial, sans-serif; text-align: center; margin: 0; padding: 20px;}
+    .page {display: none;}
+    .active {display: block;}
+    .form-group {margin-bottom: 15px; text-align: left; width: 300px; margin: 10px auto;}
+    input {width: 100%; padding: 8px;}
+    .error {color: red; font-size: 14px;}
+    button {padding: 8px 15px; margin-top: 10px;}
+  </style>
+</head>
+<body>
+
+  <!-- Register Page -->
+  <div id="registerPage" class="page active">
+    <h2>Register</h2>
+    <div class="form-group">
+      <input type="text" id="regUser" placeholder="Username">
+      <div id="userError" class="error"></div>
+    </div>
+    <div class="form-group">
+      <input type="text" id="regEmail" placeholder="Email">
+      <div id="emailError" class="error"></div>
+    </div>
+    <div class="form-group">
+      <input type="password" id="regPass" placeholder="Password">
+      <div id="passError" class="error"></div>
+    </div>
+    <button onclick="register()">Register</button>
+  </div>
+
+  <!-- Login Page -->
+  <div id="loginPage" class="page">
+    <h2>Login</h2>
+    <div class="form-group">
+      <input type="text" id="loginUser" placeholder="Username">
+      <div id="loginUserError" class="error"></div>
+    </div>
+    <div class="form-group">
+      <input type="password" id="loginPass" placeholder="Password">
+      <div id="loginPassError" class="error"></div>
+    </div>
+    <button onclick="login()">Login</button>
+  </div>
+
+  <!-- Success Page -->
+  <div id="successPage" class="page">
+    <h2>Welcome, <span id="showUser"></span>!</h2>
+    <button onclick="backToLogin()">Back</button>
+  </div>
+
+  <script>
+    let storedUser = "";
+    let storedPass = "";
+
+    function register() {
+      let user = document.getElementById("regUser").value.trim();
+      let email = document.getElementById("regEmail").value.trim();
+      let pass = document.getElementById("regPass").value.trim();
+
+      let valid = true;
+
+      // Username validation
+      if (user === "") {
+        document.getElementById("userError").innerText = "Username is required";
+        valid = false;
+      } else {
+        document.getElementById("userError").innerText = "";
+      }
+
+      // Email validation
+      let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!emailPattern.test(email)) {
+        document.getElementById("emailError").innerText = "Invalid email";
+        valid = false;
+      } else {
+        document.getElementById("emailError").innerText = "";
+      }
+
+      // Password validation
+      let passPattern = /^(?=.*[0-9]).{6,}$/;
+      if (!passPattern.test(pass)) {
+        document.getElementById("passError").innerText = "Password must be 6+ chars & include a number";
+        valid = false;
+      } else {
+        document.getElementById("passError").innerText = "";
+      }
+
+      if (valid) {
+        storedUser = user;
+        storedPass = pass;
+
+        // Go to Login Page
+        document.getElementById("registerPage").classList.remove("active");
+        document.getElementById("loginPage").classList.add("active");
+      }
+    }
+
+    function login() {
+      let user = document.getElementById("loginUser").value.trim();
+      let pass = document.getElementById("loginPass").value.trim();
+
+      let valid = true;
+
+      if (user === "") {
+        document.getElementById("loginUserError").innerText = "Enter username";
+        valid = false;
+      } else {
+        document.getElementById("loginUserError").innerText = "";
+      }
+
+      if (pass === "") {
+        document.getElementById("loginPassError").innerText = "Enter password";
+        valid = false;
+      } else {
+        document.getElementById("loginPassError").innerText = "";
+      }
+
+      if (valid && user === storedUser && pass === storedPass) {
+        document.getElementById("loginPage").classList.remove("active");
+        document.getElementById("successPage").classList.add("active");
+        document.getElementById("showUser").innerText = storedUser;
+      } else if (valid) {
+        alert("Invalid credentials!");
+      }
+    }
+
+    function backToLogin() {
+      document.getElementById("successPage").classList.remove("active");
+      document.getElementById("loginPage").classList.add("active");
+    }
+  </script>
+
+</body>
+</html>

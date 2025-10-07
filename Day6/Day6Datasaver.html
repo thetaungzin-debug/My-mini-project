@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Storage</title>
+</head>
+<body>
+    <script>
+        localStorage.setItem("username","Mg MG");//save data
+
+        let name=localStorage.getItem("username"); //read data
+        console.log(name);
+
+        localStorage.removeItem("username");
+
+        let nameRemove=localStorage.getItem("username");
+        console.log(nameRemove);
+
+       // localStorage.clear();
+
+
+
+
+    </script>
+</body>
+</html>

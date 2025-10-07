@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Game</title>
+    <style>
+        body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 20px;
+  background: #f4f4f4;
+}
+
+#quiz {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+button {
+  padding: 10px 20px;
+  margin-top: 10px;
+  border: none;
+  background: #007bff;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0056b3;
+}
+</style>
+</head>
+<body>
+    <h2>🎯 JavaScript Quiz Game</h2>
+<div id="quiz"></div>
+<button onclick="nextQuestion()">Next</button>
+<p id="score"></p>
+
+<script>
+    let questions = [
+  {
+    q: "What does HTML stand for?",
+    options: ["HyperText Markup Language", "HighText Machine Language", "Hyperlinks and Text Markup Language"],
+    answer: 0
+  },
+  {
+    q: "Which language runs in a web browser?",
+    options: ["Python", "C++", "JavaScript"],
+    answer: 2
+  },
+  {
+    q: "What does CSS stand for?",
+    options: ["Creative Style Sheets", "Cascading Style Sheets", "Colorful Style Sheets"],
+    answer: 1
+  }
+];
+
+let current = 0;
+let score = 0;
+
+function loadQuestion() {
+  let quiz = document.getElementById("quiz");
+  let q = questions[current];
+
+  quiz.innerHTML = `
+    <h3>${q.q}</h3>
+    ${q.options.map((opt, i) =>
+      `<label><input type="radio" name="option" value="${i}"> ${opt}</label><br>`
+    ).join("")}
+  `;
+}
+
+function nextQuestion() {
+  let selected = document.querySelector("input[name='option']:checked");
+  if (!selected) {
+    alert("Please select an answer!");
+    return;
+  }
+
+  if (parseInt(selected.value) === questions[current].answer) {
+    score++;
+  }
+
+  current++;
+
+  if (current < questions.length) {
+    loadQuestion();
+  } else {
+    document.getElementById("quiz").innerHTML = "<h3>🎉 Quiz Finished!</h3>";
+    document.getElementById("score").innerText = `✅ Your Score: ${score} / ${questions.length}`;
+  }
+}
+
+loadQuestion();
+
+</script>
+
+
+
+</body>
+</html>

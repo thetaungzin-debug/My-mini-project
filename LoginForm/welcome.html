@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome</title>
+</head>
+<body>
+    <h2>Registered User</h2>
+    <ul id="userlist"></ul>
+    <script>
+        let users=JSON.parse(localStorage.getItem("users")) || [];
+        let list=document.getElementById("userlist");
+
+        function displayUsers(){
+            list.innerHTML="";
+
+        users.forEach((user,index) =>{
+            let li=document.createElement("li");
+            li.innerText = `Name: ${user.name}, Email: ${user.email}, Password: ${user.password}`;
+
+            let delBtn=document.createElement("button");
+            delBtn.innerText="delete";
+            delBtn.onclick=function(){
+                users.splice(index,1);
+                localStorage.setItem("users",JSON.stringify(users));
+                displayUsers();        
+            };
+            li.appendChild(delBtn);
+            list.appendChild(li);
+        });
+    }
+    function addUser(){
+        let name=document.getElementById("name").value;
+            let email=document.getElementById("email").value;
+            let password=document.getElementById("password").value;
+            if(name && email && password ){
+                users.push({name,email,password});
+                localStorage.setItem("users",JSON.stringify(users));
+                document.getElementById("name").value="";
+                document.getElementById("email").value="";
+                document.getElementById("password").value="";
+                displayUsers()
+            }  
+    }
+    displayUsers();
+
+
+    </script>
+</body>
+</html>

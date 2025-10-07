@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App mini project</title>
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            text-align: center;
+            background: linear-gradient(to right,#4facfe,#00f2fe);
+            color: white;
+            padding: 20px;       
+        }
+
+    </style>
+</head>
+<body>
+    <h2>🌤Weather App</h2>
+    <input type="text" id="city" placeholder="Enter city">
+    <button onclick="getWeather()">Search</button>
+
+    <div id="result"></div>
+    <script>
+        async function getWeather(){
+            let city=document.getElementById("city").value;
+            let result=document.getElementById("result");
+
+            if(city===""){
+                result.innerHTML="❌Please enter a city";
+                return;
+            }
+
+            let apiKey="39e3a416bc6b743a50920098c60a0ef3";
+            let url=`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
+
+            try{
+                let res=await fetch(url);
+                let data=await res.json();
+
+                if(data.cod===404){
+                    result.innerHTML="⚠️ City not found!";
+                    return;
+                }
+
+                result.innerHTML=`
+      <h3>${data.name}, ${data.sys.country}</h3>
+      <p>🌡 Temperature: ${data.main.temp}°C</p>
+      <p>☁ Condition: ${data.weather[0].description}</p>
+      <p>💧 Humidity: ${data.main.humidity}%</p>
+    `;
+             } catch (err) {
+    result.innerHTML = "⚠️ Error fetching data";
+
+            }
+        }
+    </script>
+</body>
+</html> 

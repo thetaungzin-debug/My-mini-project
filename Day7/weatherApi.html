@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Yangon Weather</title>
+</head>
+<body>
+  <h2>Weather Info</h2>
+
+  <!-- Yangon button -->
+  <button onclick="getYangonWeather()">Yangon Weather</button>
+
+  <!-- Weather output -->
+  <p id="weather"></p>
+
+  <script>
+    function getYangonWeather() {
+      const weatherEl = document.getElementById("weather");
+
+      // Loading message
+      weatherEl.innerText = "Loading weather...";
+
+      // Yangon coordinates (Open-Meteo API)
+      const url = "https://api.open-meteo.com/v1/forecast?latitude=16.8&longitude=96.15&current_weather=true";
+
+      fetch(url)
+        .then(response => {
+          if (!response.ok) {
+            throw new Error("Network response was not ok");
+          }
+          return response.json();
+        })
+        .then(data => {
+          const weather = data.current_weather;
+          weatherEl.innerText =
+            `Yangon Weather → 🌡️ ${weather.temperature}°C, 💨 ${weather.windspeed} km/h`;
+        })
+        .catch(error => {
+          weatherEl.innerText = "❌ Error loading weather!";
+          console.error("Fetch error:", error);
+        });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Form</title>
+</head>
+<body>
+    <h2>Register</h2>
+    <input type="text" id="name" placeholder="Enter your name"><br><br>
+    <input type="text" id="email" placeholder="Enter your email"><br><br>
+    <input type="text" id="password" placeholder="Enter your password"><br><br>
+    <button onclick="submit()">Submit</button>
+
+    <script>
+        function submit(){
+            let name=document.getElementById("name").value;
+            let email=document.getElementById("email").value;
+            let password=document.getElementById("password").value;
+
+            if(name !=="" && email !=="" && password !==""){
+                let users=JSON.parse(localStorage.getItem("users")) || [];
+
+                users.push({name,email,password});
+
+                localStorage.setItem("users",JSON.stringify(users));
+                alert("User saved!Go to welcome page");
+                window.location.href="welcome.html";
+            }else{
+                alert("all fields are required")
+            }
+        }
+    </script>
+</body>
+</html>

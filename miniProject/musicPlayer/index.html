@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: #f0f0f0;
+  padding: 40px;
+}
+#cover{
+  width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      margin-bottom: 20px;
+      animation: rotate 5s linear infinite;
+      animation-play-state: paused;
+}
+ @keyframes rotate {
+      100% { transform: rotate(360deg); }
+    }
+    button {
+      margin: 5px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #007bff;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    </style>
+</head>
+<body>
+    <h2>🎧 Music Playlist Player</h2>
+    <img id="cover" src="https://cdn-icons-png.flaticon.com/512/727/727245.png" alt="Cover">
+    <audio id="audio" src="song.mp3"></audio>
+    <br>
+    <progress id="progress" value="0" max="100" style="width: 80%;"></progress>
+    <br>
+
+    <button id="prevBtn">⏮️</button>
+    <button id="playBtn">▶️</button>
+    <button id="nextBtn">⏭️</button>
+<script>
+    const audio = document.getElementById("audio");
+    const playBtn = document.getElementById("playBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const progress = document.getElementById("progress");
+    const cover = document.getElementById("cover");
+
+    const songs=[
+      {src:"song.mp3",cover:"cover/cover.jpg"},
+      {src:"song2.mp3" , cover:"cover/cover2.jpg"},
+      {src:"song3.mp3" , cover:"cover/cover3.jpg"},
+      {src:"song4.mp3" , cover:"cover/cover4.jpg"}
+    ];
+    let isPlaying = false;
+    let currentSong=0;
+
+    function loadSong(index){
+      audio.src=songs[index].src;
+      cover.src=songs[index].cover;
+      progress.value=0;
+    }
+
+    function playSong(){
+      audio.play();
+      isPlaying=true;
+      playBtn.textContent="⏸️";
+      cover.style.animationPlayState="running";
+    }
+
+    function pauseSong(){
+      audio.pause();
+      isPlaying=false;
+      playBtn.textContent="▶️";
+      cover.style.animationPlayState="paused";
+    }
+
+    playBtn.addEventListener("click", () => {
+      isPlaying? pauseSong():playSong();    
+    });
+
+    nextBtn.addEventListener("click",()=>{
+      currentSong=(currentSong+1)% songs.length;
+      loadSong(currentSong);
+      playSong();
+    });
+
+    prevBtn.addEventListener("click",()=>{
+      currentSong=(currentSong-1 + songs.length)% songs.length;
+      loadSong(currentSong);
+      playSong();
+    });
+
+    audio.addEventListener("timeupdate", () => {
+  progress.value = (audio.currentTime / audio.duration) * 100;
+    });
+
+    progress.addEventListener("input", () => {
+  audio.currentTime = (progress.value / 100) * audio.duration;
+    });
+
+    audio.addEventListener("ended", () => {
+      currentSong=(currentSong+1)% songs.length;
+      loadSong(currentSong);
+      playSong();
+    });
+    loadSong(currentSong);
+</script>
+</body>
+</html>
